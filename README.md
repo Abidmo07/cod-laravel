@@ -31,7 +31,7 @@ This Laravel-based **eCommerce backend** is built to support small to medium bus
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/ecommerce-laravel.git
+git clone https://github.com/Abidmo07/cod-laravel.git
 cd ecommerce-laravel
 ```
 ### 2. Install Dependencies
