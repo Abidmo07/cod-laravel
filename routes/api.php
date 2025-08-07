@@ -25,7 +25,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 });
 //categories
 Route::get('/categories', [CategoryController::class,'index'])->name('category.index');
-Route::get('categories/{category}', [CategoryController::class,'show'])->name('category.show');
+Route::get('/categories/{category}', [CategoryController::class,'show'])->name('category.show');
 //products
 Route::get('/products', [ProductController::class,'index'])->name('products.index');
 Route::get('/products/{product}', [ProductController::class,'show'])->name('products.show');

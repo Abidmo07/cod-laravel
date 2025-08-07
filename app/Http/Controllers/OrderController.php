@@ -37,15 +37,16 @@ class OrderController extends Controller
         $wilaya = Wilaya::where('name', $data['wilaya'])->first();
         $product = Product::where('id', $data['product_id'])->first();
 
-       $delivery_price =  $data['delivery_method'] == 'home' ? $wilaya->home_delivery_price :  $wilaya->desk_delivery_price;
+        $delivery_price = $data['delivery_method'] == 'home' ? $wilaya->home_delivery_price : $wilaya->desk_delivery_price;
+        $priceWithoutDelivery = $product->price * $data['quantity'];
 
-        $data['total_price'] = ($product->price * $data['quantity']) + $delivery_price;
+        $data['total_price'] = $priceWithoutDelivery + $delivery_price;
 
         $order = Order::create($data);
 
         return response()->json([
             "message" => "Order created successfully.",
-            "order" => $order
+            "order" => $order,
         ], 201);
     }
 

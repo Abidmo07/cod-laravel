@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -43,9 +44,12 @@ class CategoryController extends Controller
      * Display the specified resource.
      */
     public function show(Category $category)
-    {
+    {   
+    $categoryProducts = Category::find($category->id)->products;
+       
         return response()->json([
             "category"=> $category,
+            "Category_products"=> $categoryProducts
         ],200);
     }
 
